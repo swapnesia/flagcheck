@@ -1,0 +1,5 @@
+module github.com/outofswap/flagcheck
+
+go 1.25.0
+
+require mvdan.cc/sh/v3 v3.12.0

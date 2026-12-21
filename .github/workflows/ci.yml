@@ -1,0 +1,30 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test -v ./...
+      - if: runner.os == 'Linux'
+        run: |
+          docker compose version
+          go test -race ./...
+          go build -o flagcheck .
+          ./flagcheck 'docker compose up --build -d'
+          ./flagcheck 'git commit --amend'
+          ./flagcheck 'npm install --save-dev'
+          bash -n integrations/flagcheck.bash
+          node --check vscode/extension.js
+          node --test vscode/test.js

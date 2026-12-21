@@ -1,0 +1,40 @@
+{
+  "name": "flagcheck",
+  "displayName": "FlagCheck",
+  "version": "0.1.0",
+  "publisher": "outofswap",
+  "description": "Check terminal flags against locally installed help before running a command.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/outofswap/flagcheck.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "flagcheck.check",
+        "title": "FlagCheck: Check Command"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "flagcheck.check",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f",
+        "when": "editorTextFocus"
+      }
+    ]
+  }
+}

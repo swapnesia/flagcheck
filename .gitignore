@@ -1,0 +1,5 @@
+/flagcheck
+/flagcheck.exe
+/dist/
+*.vsix
+node_modules/
