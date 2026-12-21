@@ -2,8 +2,9 @@ package main
 
 import (
 	"errors"
-	"mvdan.cc/sh/v3/syntax"
 	"strings"
+
+	"mvdan.cc/sh/v3/syntax"
 )
 
 var unsupported = errors.New("expected one literal command without shell operators, substitutions or assignments")

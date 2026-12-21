@@ -155,8 +155,8 @@ func distance(a, b string) int {
 		row[i] = i
 	}
 	prev := make([]int, len(row))
+	next := make([]int, len(row))
 	for i := range a {
-		next := make([]int, len(row))
 		next[0] = i + 1
 		for j := range b {
 			cost := 0
@@ -168,7 +168,7 @@ func distance(a, b string) int {
 				next[j+1] = min(next[j+1], prev[j-1]+1)
 			}
 		}
-		prev, row = row, next
+		prev, row, next = row, next, prev
 	}
 	return row[len(b)]
 }

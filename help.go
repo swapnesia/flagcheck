@@ -65,13 +65,13 @@ func parseHelp(data string) options {
 	return flags
 }
 
-type limitedOutput struct{ bytes.Buffer }
+type limitedOutput struct{ buf bytes.Buffer }
 
 func (b *limitedOutput) Write(p []byte) (int, error) {
-	if b.Len()+len(p) > 2<<20 {
+	if b.buf.Len()+len(p) > 2<<20 {
 		return 0, errors.New("help exceeded 2 MiB")
 	}
-	return b.Buffer.Write(p)
+	return b.buf.Write(p)
 }
 
 func localHelp(ctx context.Context, path string) (options, error) {
@@ -79,23 +79,41 @@ func localHelp(ctx context.Context, path string) (options, error) {
 	if !ok {
 		return nil, errors.New("unsupported command")
 	}
-	exe, err := exec.LookPath(spec[0])
+	program, args := spec[0], spec[1:]
+	if runtime.GOOS == "windows" && program == "npm" {
+		program = "node"
+	}
+	exe, err := exec.LookPath(program)
 	if err != nil || !filepath.IsAbs(exe) {
 		return nil, fmt.Errorf("%s not found on trusted PATH", spec[0])
 	}
 	if runtime.GOOS == "windows" && !strings.EqualFold(filepath.Ext(exe), ".exe") {
 		return nil, errors.New("expected a native executable")
 	}
+	if runtime.GOOS == "windows" && spec[0] == "npm" {
+		script := filepath.Join(filepath.Dir(exe), "node_modules", "npm", "bin", "npm-cli.js")
+		if _, err := os.Stat(script); err != nil {
+			return nil, errors.New("npm was not found alongside node.exe")
+		}
+		args = append([]string{script}, args...)
+	}
 	dir, err := os.MkdirTemp("", "flagcheck-")
 	if err != nil {
 		return nil, err
 	}
 	defer os.Remove(dir)
-	ctx, cancel := context.WithTimeout(ctx, 4*time.Second)
+	timeout := 4 * time.Second
+	if spec[0] == "npm" {
+		timeout = 12 * time.Second
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, exe, spec[1:]...)
+	cmd := exec.CommandContext(ctx, exe, args...)
 	cmd.Dir = dir
 	cmd.Env = append(os.Environ(), "LC_ALL=C", "LANG=C", "NO_COLOR=1", "PAGER=cat", "GIT_PAGER=cat", "GH_NO_UPDATE_NOTIFIER=1", "GOTOOLCHAIN=local")
+	if spec[0] == "npm" {
+		cmd.Env = append(cmd.Env, "npm_config_update_notifier=false", "npm_config_offline=true", "npm_config_ignore_scripts=true")
+	}
 	cmd.WaitDelay = time.Second
 	var out limitedOutput
 	cmd.Stdout = &out
@@ -107,12 +125,13 @@ func localHelp(ctx context.Context, path string) (options, error) {
 	if err != nil && !(spec[0] == "git" && cmd.ProcessState != nil && cmd.ProcessState.ExitCode() == 129) {
 		return nil, fmt.Errorf("%s help failed", path)
 	}
-	opts := parseHelp(out.String())
-	if path == "go build" && strings.Contains(out.String(), "[-o output]") {
+	text := out.buf.String()
+	opts := parseHelp(text)
+	if path == "go build" && strings.Contains(text, "[-o output]") {
 		opts["-o"] = true
 	}
 	if path == "git" {
-		usage, _, _ := strings.Cut(out.String(), "\n\n")
+		usage, _, _ := strings.Cut(text, "\n\n")
 		for _, m := range regexp.MustCompile(`[\[| ](-{1,2}[a-zA-Z][-a-zA-Z]*)( <)?`).FindAllStringSubmatch(usage, -1) {
 			opts[m[1]] = m[2] != ""
 		}
