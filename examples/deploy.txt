@@ -1,0 +1,6 @@
+Usage: internal deploy [OPTIONS]
+
+Options:
+  -r, --region <name>      Target region
+      --dry-run            Preview deployment
+  -v, --verbose            Print progress

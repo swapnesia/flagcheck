@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlagCheck — Check AI-generated CLI flags against installed help</title>
+<meta name="description" content="Catch misspelled Git, Docker Compose and kubectl flags before you run a command. Local CLI, VS Code extension and MCP server for Codex and Claude Code.">
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:0 6%;font:17px/1.5 system-ui,sans-serif;color:#202021;background:#faf9f3}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:23px 0;border-bottom:1px solid #c9c7bc}
+header strong{font:700 21px monospace}a{color:inherit;text-underline-offset:4px}
+h1{font-size:clamp(42px,7vw,78px);letter-spacing:-.065em;line-height:1.02;margin:58px 0 20px}
+p{max-width:630px;color:#50514e}nav{justify-content:flex-start;margin:28px 0 42px}
+nav a:first-child{background:#242623;color:white;text-decoration:none;padding:12px 20px;border-radius:8px}
+section{padding:clamp(16px,4vw,32px);background:#1c2321;color:#f7f5ee;border-radius:14px}
+button,code,pre,small{font:15px/1.65 ui-monospace,Consolas,monospace}
+button{background:transparent;border:none;cursor:pointer;padding:6px 12px;border-radius:6px;color:#e6ece4}
+button[aria-pressed=true]{background:#dcfa7b;color:#18211b}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:24px 0;color:#ffbfa2;min-height:110px}
+code{color:#dcfa7b}small{color:#bac4ba;font-size:12px}
+footer{border:0;font-size:15px}article{margin-top:32px}
+</style>
+<header><strong>⚑ FlagCheck</strong><a href="https://github.com/outofswap/flagcheck">GitHub ↗</a></header>
+<main>
+<h1>Catch the typo<br>before you hit Enter.</h1>
+<p>Got a terminal command from an AI assistant or an old tutorial? FlagCheck compares its flags with the help text on your machine, without running the pasted command.</p>
+<nav><a href="https://github.com/outofswap/flagcheck/releases/latest">Download FlagCheck</a><a href="https://github.com/outofswap/flagcheck#install">Install with Go</a></nav>
+<section aria-label="CLI examples">
+<button aria-pressed="true" data-line="docker compose up --biuld -d" data-wrong="--biuld" data-right="--build">Docker</button>
+<button aria-pressed="false" data-line="git commit --amned" data-wrong="--amned" data-right="--amend">Git</button>
+<button aria-pressed="false" data-line="curl --retyr 3" data-wrong="--retyr" data-right="--retry">curl</button>
+<pre aria-live="polite"><code>$ flagcheck 'docker compose up --biuld -d'</code>
+
+<span>--biuld: not listed in help; did you mean --build?</span></pre>
+<small>Example output · Local results depend on the installed version.</small>
+</section>
+<article>Check a line in <a href="https://github.com/outofswap/flagcheck#vs-code">VS Code</a>, use a <a href="https://github.com/outofswap/flagcheck#terminal-shortcuts">terminal shortcut</a>, or connect <a href="https://github.com/outofswap/flagcheck#codex-and-claude-code">Codex or Claude Code</a> over MCP.
+<p>Use trusted local tools or a saved help file. A matching flag name does not mean the command is safe.</p></article>
+</main>
+<footer><a href="https://github.com/outofswap/flagcheck/issues/new?template=mismatch.md">Report a mismatch</a><a href="https://github.com/outofswap/flagcheck/blob/main/LICENSE">MIT license</a></footer>
+<script>
+const buttons = document.querySelectorAll('button')
+for (const button of buttons) button.onclick = () => {
+  for (const b of buttons) b.setAttribute('aria-pressed', String(b === button))
+  const {line, wrong, right} = button.dataset
+  document.querySelector('code').textContent = "$ flagcheck '" + line + "'"
+  document.querySelector('span').textContent = wrong + ': not listed in help; did you mean ' + right + '?'
+}
+</script>
+</html>
