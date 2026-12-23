@@ -1,13 +1,13 @@
 {
   "name": "flagcheck",
   "displayName": "FlagCheck",
-  "version": "0.1.0",
-  "publisher": "outofswap",
+  "version": "0.1.1",
+  "publisher": "swapnesia",
   "description": "Check terminal flags against locally installed help before running a command.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/outofswap/flagcheck.git"
+    "url": "https://github.com/swapnesia/flagcheck.git"
   },
   "engines": {
     "vscode": "^1.85.0"

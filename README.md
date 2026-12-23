@@ -1,7 +1,7 @@
 # FlagCheck
 
-[![CI](https://github.com/outofswap/flagcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/outofswap/flagcheck/actions/workflows/ci.yml)
-[Downloads](https://github.com/outofswap/flagcheck/releases) · [Terminal](#terminal-shortcuts) · [VS Code](#vs-code) · [Codex and Claude Code](#codex-and-claude-code)
+[![CI](https://github.com/swapnesia/flagcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/swapnesia/flagcheck/actions/workflows/ci.yml)
+[Interactive demo](https://swapnesia.github.io/flagcheck/) · [Downloads](https://github.com/swapnesia/flagcheck/releases) · [Terminal](#terminal-shortcuts) · [VS Code](#vs-code) · [Codex and Claude Code](#codex-and-claude-code)
 
 Check a command from a chat, README or tutorial against the CLI installed on your machine. FlagCheck reads local help and suggests spelling fixes before you press Enter.
 
@@ -22,12 +22,12 @@ No containers are started by these checks. FlagCheck runs a fixed help invocatio
 
 ## Install
 
-Download the [latest release](https://github.com/outofswap/flagcheck/releases/latest), compare its digest with `SHA256SUMS`, extract the archive and put `flagcheck` or `flagcheck.exe` on PATH. The archives and VSIX are unsigned.
+Download the [latest release](https://github.com/swapnesia/flagcheck/releases/latest), compare its digest with `SHA256SUMS`, extract the archive and put `flagcheck` or `flagcheck.exe` on PATH. The archives and VSIX are unsigned.
 
 With Go 1.25+ and your Go bin directory on PATH:
 
 ```sh
-go install github.com/outofswap/flagcheck@latest
+go install github.com/swapnesia/flagcheck@latest
 flagcheck --version
 flagcheck 'git commit --amned'
 ```
@@ -76,7 +76,7 @@ Load one binding into your current interactive shell. The files ship in the arch
 
 ## VS Code
 
-Install the CLI first, then use **Extensions → Install from VSIX** with the [release extension](https://github.com/outofswap/flagcheck/releases/latest). In a trusted workspace select a command or put the cursor on its line and press **Ctrl+Alt+F** (**Cmd+Alt+F** on macOS). Open Quick Fix to review a replacement. The extension does not run checks on every edit.
+Install the CLI first, then use **Extensions → Install from VSIX** with the [release extension](https://github.com/swapnesia/flagcheck/releases/latest). In a trusted workspace select a command or put the cursor on its line and press **Ctrl+Alt+F** (**Cmd+Alt+F** on macOS). Open Quick Fix to review a replacement. The extension does not run checks on every edit.
 
 ## Codex and Claude Code
 
@@ -105,6 +105,6 @@ go build -o flagcheck .
 node --test vscode/test.js
 ```
 
-See [commands.go](commands.go) for the probe catalog and [help.go](help.go) for parsing. When reporting a mismatch, include a sanitized command, the installed tool version and the relevant help lines. [Report a mismatch](https://github.com/outofswap/flagcheck/issues/new?template=mismatch.md).
+See [commands.go](commands.go) for the probe catalog and [help.go](help.go) for parsing. When reporting a mismatch, include a sanitized command, the installed tool version and the relevant help lines. [Report a mismatch](https://github.com/swapnesia/flagcheck/issues/new?template=mismatch.md).
 
 [MIT](LICENSE)

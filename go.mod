@@ -1,4 +1,4 @@
-module github.com/outofswap/flagcheck
+module github.com/swapnesia/flagcheck
 
 go 1.25.0
 
