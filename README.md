@@ -21,6 +21,8 @@ No containers are started by these checks. FlagCheck runs a fixed help invocatio
 
 ## Install
 
+On Windows, run `Get-FileHash .\flagcheck_*_windows_amd64.zip -Algorithm SHA256` in the download folder and compare the hash with the matching entry in `SHA256SUMS`.
+
 Download the [latest release](https://github.com/swapnesia/flagcheck/releases/latest), compare its digest with `SHA256SUMS`, extract the archive and put `flagcheck` or `flagcheck.exe` on PATH. The archives and VSIX are unsigned.
 
 With Go 1.25+ and your Go bin directory on PATH:
