@@ -1,6 +1,5 @@
 # FlagCheck
 
-[![CI](https://github.com/swapnesia/flagcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/swapnesia/flagcheck/actions/workflows/ci.yml)
 [Interactive demo](https://swapnesia.github.io/flagcheck/) · [Downloads](https://github.com/swapnesia/flagcheck/releases) · [Terminal](#terminal-shortcuts) · [VS Code](#vs-code) · [Codex and Claude Code](#codex-and-claude-code)
 
 Check a command from a chat, README or tutorial against the CLI installed on your machine. FlagCheck reads local help and suggests spelling fixes before you press Enter.
